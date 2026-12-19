@@ -4,7 +4,7 @@ A World of Warcraft addon for **Wrath of the Lich King 3.3.5a** that combines ta
 
 It merges [Talented](https://www.curseforge.com/wow/addons/talented) (talent template editor) and [Action Bar Saver 2](https://github.com/Shadowed/ActionBarSaver) (action bar profiles), and connects them. Assign an action bar profile to each talent template, and your bars switch automatically when you apply a template or change your dual spec. Each profile can also equip a gear set from the Equipment Manager.
 
-**Current version:** 0.5.0. See the [changelog](CHANGELOG.md) for what changed in each version.
+**Current version:** 0.6.0. See the [changelog](CHANGELOG.md) for what changed in each version.
 
 This is useful for classes that play more than two specs. For example, a Paladin who switches between Retribution, Holy and Protection no longer has to type `/abs restore …` after every respec.
 
@@ -25,12 +25,14 @@ This is useful for classes that play more than two specs. For example, a Paladin
 - **Profile window** (`/tbs`) with four tabs:
   - **Profiles:** save, load, rename and delete profiles; click a profile's icon to link a gear set
   - **Links:** link templates and talent trees to profiles
-  - **Options:** automatic switching, gear sets, glyph check, minimap button, macros, spell rank
+  - **Options:** automatic switching, gear sets, glyph check, minimap button, macros, spell rank, delete data of old characters
   - **Help:** a short in-game how-to, shown the first time you open the window
 - **Minimap button:** left-click opens the window, right-click opens Talented, drag to move. It can be turned off under Options or with `/tbs minimap`.
 - **Quick menu:** shift-click the minimap button to load any profile with one click.
 - **Unsaved changes hint:** if you change your bars after loading a profile, the profile shows *(changed)*, a dot appears on the minimap button, and you can save with one click.
 - **Key bindings per profile (optional):** turn it on in a profile's `...` menu. Your key bindings are then saved and loaded with that profile. `/tbs undobinds` brings back the previous ones.
+- **Per character:** every character has its own profiles, links, gear sets, key bindings and glyphs. Your Talented templates are shared by all characters on the account.
+- **Import from another character:** copy a profile of another character of your class into your own profiles, or load it once to try it. Mounts and pets are found by name, so they end up on the right button even if the other character's mount list is in a different order.
 - **Glyph reminder:** glyphs are saved with a profile. If they do not match after loading it, you get a hint in chat. Nothing is changed automatically.
 - **All original commands** still work: `/abs save`, `/abs restore`, `/abs list`, …
 
@@ -51,6 +53,10 @@ With WoW closed, run this in `<WoW>\WTF\Account\<ACCOUNT>\SavedVariables\`:
 Get-Content .\Talented.lua, .\ActionBarSaver.lua | Set-Content .\TalentBarSaver.lua
 ```
 
+### Updating from 0.5.0 or older
+
+Profiles used to be saved per class. Since 0.6.0 they are saved per character. The first time each character logs in after the update, it gets a copy of the old class profiles and links. After that, every character keeps its own. The old data stays in the saved variables as a backup.
+
 ## Usage
 
 | Command | Description |
@@ -58,7 +64,7 @@ Get-Content .\Talented.lua, .\ActionBarSaver.lua | Set-Content .\TalentBarSaver.
 | `/tbs` | Open or close the window (`/abs` without arguments works too) |
 | `/tbs save <name>` | Save the current action bars as a profile |
 | `/tbs restore <name>` | Load a profile |
-| `/tbs list` | List all profiles |
+| `/tbs list` | List your profiles and those of your other characters |
 | `/tbs errors` | Show buttons that could not be restored last time |
 | `/tbs minimap` | Show or hide the minimap button |
 | `/tbs undobinds` | Restore the key bindings from before the last profile load |
@@ -118,8 +124,9 @@ New features go into `Core/`. Add new files to the `.toc` below `# TalentBarSave
 | Variable | Content |
 |---|---|
 | `TalentedDB` | Talent templates and Talented options |
-| `ActionBarSaverDB` | Action bar profiles and options |
-| `ActionBarSaverDB.bridge` | Template/tree links, gear set links, key bindings and glyphs per profile, last applied template per character and talent group, window position, minimap button settings |
+| `ActionBarSaverDB.charSets` | Action bar profiles per character (`Name-Realm`) |
+| `ActionBarSaverDB` (other fields) | Account-wide options; `sets` holds the old per-class profiles from before 0.6.0 as a backup |
+| `ActionBarSaverDB.bridge` | Account-wide settings (window, minimap button, options) and, under `chars`, per character: template/tree links, gear set links, key bindings, glyphs, last applied template per talent group |
 
 ## Compatibility
 

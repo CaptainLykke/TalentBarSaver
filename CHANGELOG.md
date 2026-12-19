@@ -2,6 +2,27 @@
 
 All notable changes to TalentBarSaver are listed here. Newest version first.
 
+## [0.6.0] - 2026-12-19
+
+### Added
+- **Profiles per character.** Every character has its own profiles, template links, tree fallbacks, gear set links, key bindings and glyphs. Two characters of the same class no longer share (and overwrite) each other's layouts.
+- Talented templates stay **shared by all characters** on the account.
+- **Import from another character** (Profiles tab). Pick a profile of another character of your class:
+  - **Copy into my profiles:** the profile becomes one of yours. Its template and tree links are copied too, unless you already set your own. Glyph data is copied as well.
+  - **Load once (not saved):** puts the layout on your bars without saving it.
+  - Spells, macros or mounts this character does not have are listed in chat (`/tbs errors`).
+- **Delete data of a character** (Options tab) for characters you deleted or no longer play.
+- `/tbs list` shows your own profiles and those of your other characters.
+
+### Changed
+- **Updating from 0.5.0:** the first time each character logs in, it gets a copy of the old per-class profiles and links. The old data is kept as a backup.
+- Renaming a template in Talented moves its links on all characters.
+- The Links tab marks Talented templates as shared by all characters.
+
+### Fixed
+- **Mounts and pets** are now restored by name instead of their position in the list. Before, another character (or a new mount) could put the wrong mount on the button.
+- Mounts and pets were saved with the profile name instead of their own name.
+
 ## [0.5.0] - 2026-11-25
 
 ### Added
